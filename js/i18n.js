@@ -1,6 +1,7 @@
 /* Arabic -> English strings. Arabic is the source language of the page; main.js swaps text when the visitor presses the language button. */
 window.EJAR_I18N = {
   exact: {
+    "ماذا تعني شاشة «فحص التطبيق» عند التثبيت؟": "What does the \"Scan app\" screen mean when installing?", "هذه شاشة Google Play Protect، وتظهر لأي تطبيق يُثبَّت من خارج متجر Google Play. اضغط «فحص التطبيق» (Scan app): يُرسَل الملف إلى Google لتحليله فقط، ولا يُحظر هاتفك ولا حسابك. إن ظهر تحذير «تطبيق غير معروف» فاختر «التثبيت على أي حال» (Install anyway). وإن طلب الهاتف السماح بالتثبيت من المتصفح فاسمح له من الإعدادات ثم ارجع واضغط تثبيت. وسيقل ظهور هذه الشاشة بعد نشر التطبيق على Google Play.": "This is Google Play Protect, and it appears for any app installed from outside Google Play. Tap \"Scan app\": the file is only sent to Google for analysis, and your phone and account are not blocked. If an \"unknown app\" warning appears, choose \"Install anyway\". If the phone asks you to allow installs from the browser, allow it in Settings, then come back and tap Install. This screen appears less once the app is published on Google Play.",
     "آيفون":"iPhone",
     "لمستخدمي آيفون":"For iPhone users",
     "مستخدمو آيفون: ابدأ في دقيقة":"iPhone users: start in a minute",
