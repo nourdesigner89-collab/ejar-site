@@ -472,3 +472,11 @@ html[dir="rtl"] .sc-fix{direction:rtl}
 .ios-safe-h svg{width:26px;height:26px;stroke:var(--green);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ios-safe .sl li:last-child{border-bottom:0}
 @media (max-width:899px){.ios-grid{grid-template-columns:1fr}}
+
+/* "What can you rent" section */
+.uses{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none;padding:0;margin:0}
+.uses li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 24px;min-width:0}
+.uses h3{font-size:18.5px;font-weight:800;margin-bottom:8px}
+.uses p{color:var(--cream-dim);font-size:15.5px;line-height:1.75}
+.uses .uses-en{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.6;opacity:.8;text-align:left}
+@media (max-width:700px){.uses{grid-template-columns:1fr;gap:12px}.uses li{padding:16px}}

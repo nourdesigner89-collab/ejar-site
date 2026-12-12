@@ -193,7 +193,7 @@
   if (!want) { try { var sv = localStorage.getItem('ejar_site_lang'); if (sv === 'en' || sv === 'ar') want = sv; } catch (e) {} }
   if (!want) {
     var dl = ''; try { dl = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase(); } catch (e) {}
-    want = dl.indexOf('ar') === 0 ? 'ar' : (dl ? 'en' : 'ar');
+    want = 'ar'; // Arabic is the default for everyone (search engines too). English only by the button, ?lang=en, or a saved choice.
   }
   applyLang(want, false);
 
