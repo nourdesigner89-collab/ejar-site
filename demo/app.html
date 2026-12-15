@@ -1510,7 +1510,9 @@ function startDemoMode(){
   DEMO_MODE = true; LS_KEY = 'ejar_demo_data_v1'; cloudDb = null;
   loadState();
   authUser = {uid:'demo-preview', email:'demo@preview'};
-  authReady = true; userRole = 'manager'; isOwnerMode = true; ownerGateNeeded = false; subscriptionExpiresAt = null;
+  authReady = true; userRole = 'manager'; isOwnerMode = true; ownerGateNeeded = false;
+  // demo only: a pretend yearly subscription (365 days from the moment the page opens); a refresh starts it again
+  subscriptionExpiresAt = window.__demoSubEnd = Date.now() + 365*864e5;
   goToInitialScreen();
   render();
 }
@@ -4201,10 +4203,10 @@ function subClockInner(){
   const DAY = 864e5, ms = subscriptionExpiresAt - Date.now(), left = Math.max(0, ms);
   const totalDays = Math.floor(left/DAY), mo = Math.floor(totalDays/30), d = totalDays%30;
   const h = Math.floor((left%DAY)/36e5), mi = Math.floor((left%36e5)/6e4);
-  const two = n=>String(n).padStart(2,'0');
+  const two = n=>String(n).padStart(2,'0'), en = window.EJAR_LANG==='en';   // English labels are written directly: the generic dictionary turns the single word 'يوم' into '1 day'
   const tile = (v,l)=>`<div class="sc-tile"><b>${two(v)}</b><span>${l}</span></div>`;
   const red = ms <= 2*DAY;
-  return `<div class="sclock ${red?'red':''}">${tile(mo,'شهر')}<div class="sc-sep">:</div>${tile(d,'يوم')}<div class="sc-sep">:</div>${tile(h,'ساعة')}<div class="sc-sep">:</div>${tile(mi,'دقيقة')}</div>`
+  return `<div class="sclock ${red?'red':''}">${tile(mo,en?'months':'شهر')}<div class="sc-sep">:</div>${tile(d,en?'days':'يوم')}<div class="sc-sep">:</div>${tile(h,en?'hours':'ساعة')}<div class="sc-sep">:</div>${tile(mi,en?'min':'دقيقة')}</div>`
     + `<div class="sc-until">${ms>0 ? '<span>ينتهي الاشتراك في</span>' : '<span>انتهى الاشتراك في</span>'} <b dir="ltr">${fmtDMY(new Date(subscriptionExpiresAt).toISOString().slice(0,10))}</b></div>`;
 }
 function subClockHtml(){ return subscriptionExpiresAt ? `<div class="sclock-wrap">${subClockInner()}</div>` : ''; }
@@ -6676,7 +6678,7 @@ if(cachedAuth){
     if(c){ workspaceUid = c.ownerUid; isWorkspaceOwner = false; memberStatus = 'active'; userRole = c.role; isOwnerMode = (c.role==='manager'); }
     else { workspaceUid = null; isWorkspaceOwner = true; memberStatus = 'owner'; userRole = 'manager'; isOwnerMode = true; }
     ownerGateNeeded = false; }
-  if(DEMO_MODE){ userRole='manager'; isOwnerMode=true; ownerGateNeeded=false; subscriptionExpiresAt=null; }
+  if(DEMO_MODE){ userRole='manager'; isOwnerMode=true; ownerGateNeeded=false; subscriptionExpiresAt=window.__demoSubEnd||(window.__demoSubEnd=Date.now()+365*864e5); }
   if(!ownerGateNeeded) goToInitialScreen();
 }
 
