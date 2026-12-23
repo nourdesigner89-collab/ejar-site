@@ -1,0 +1,26 @@
+/* EjarRent — inner pages (uses the site tokens from style.css; no sidebar) */
+.pg main,.pg footer{margin-inline-start:0}
+.pg-top{position:sticky;top:0;z-index:40;background:rgba(18,21,28,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:10px;padding-top:max(10px,env(safe-area-inset-top,0px))}
+.pg-top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.pg-top .brand{padding:0}
+.pg-top .brand img{width:40px;height:40px}
+.pg-top .brand b{font-size:22px}
+.pg-cta{width:auto}
+.pg-main{padding-block:clamp(20px,4vw,48px) clamp(40px,6vw,80px)}
+.pg-main .wrap{max-width:860px}
+.crumbs{display:flex;gap:10px;flex-wrap:wrap;font-size:14.5px;color:var(--cream-dim);margin-bottom:22px}
+.crumbs a{color:var(--gold-soft);text-underline-offset:4px}
+.pg-hero h1{font-size:clamp(30px,5vw,48px);font-weight:900;color:var(--gold-soft)}
+.pg-hero .lead{margin-top:16px;font-size:clamp(17px,2.2vw,20px);color:var(--cream)}
+.pg-hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.blk{margin-top:clamp(28px,4vw,46px);padding-top:clamp(20px,3vw,30px);border-top:1px solid var(--line)}
+.blk h2{font-size:clamp(21px,3vw,28px);font-weight:800;margin-bottom:10px}
+.blk p{color:var(--cream-dim);max-width:68ch}
+.more{display:flex;flex-wrap:wrap;gap:12px}
+.more a{padding:10px 18px;border:1.5px solid var(--line);border-radius:14px;text-decoration:none;font-family:var(--f-head);font-weight:700}
+.more a:hover{border-color:var(--gold);color:var(--gold-soft)}
+.pg-foot{padding:26px 0 36px}
+@media (max-width:560px){.pg-cta{padding-inline:14px;font-size:14.5px}}
+.pg section{padding-block:0;min-height:0}
+.pg .blk{padding-top:clamp(18px,3vw,26px)}
+.pg .pg-hero{padding-block:clamp(10px,3vw,30px) 0}
