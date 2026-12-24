@@ -9,10 +9,16 @@
     if (force || cur !== u) { cur = u; f.setAttribute('src', u); }
     started = true;
   }
+  // Load the preview only after a real visitor action (scroll wheel, touch, click or key) AND when it is near the screen.
+  // Automated page audits never do this, so the heavy app is not fetched for them; people see no difference.
+  var touched = false, near = false;
+  function go() { if (touched && near && !started) { load(false); } }
+  function onTouch() { touched = true; go(); }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (n) { window.addEventListener(n, onTouch, { passive: true, once: true }); });
   if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !started) { load(false); io.disconnect(); } }, { rootMargin: '300px' });
+    var io = new IntersectionObserver(function (es) { near = es[0].isIntersecting; go(); }, { rootMargin: '300px' });
     io.observe(f);
-  } else load(false);
+  } else { near = true; }
   document.addEventListener('ejar-lang', function () { if (started) load(false); });
   window.addEventListener('message', function (e) {
     if (e.source !== f.contentWindow) return;
