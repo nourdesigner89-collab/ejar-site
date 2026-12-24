@@ -114,7 +114,7 @@ window.EJAR_I18N = {
     "كل حجوزاتك منظمة في مكان واحد. EjarRent تطبيق لإدارة الشاليهات والمزارع والشقق والسيارات وقاعات الأفراح وأي شيء آخر تؤجره: تقويم واضح، إيصالات جاهزة، إيرادات ومصاريف، وفريق عمل بصلاحيات.":"All your bookings, organized in one place. EjarRent is an app for managing chalets, farms, apartments, cars, wedding halls and anything else you rent: a clear calendar, ready receipts, income and expenses, and a team with roles.",
     "EjarRent | تطبيق لإدارة الشاليهات والشقق والسيارات وحجوزاتها":"EjarRent | App to manage chalets, apartments, cars and bookings",
     "تقويم بألوان واضحة، إيصالات جاهزة، إيرادات ومصاريف، وفريق عمل بصلاحيات. للشاليهات والمزارع والشقق والسيارات وقاعات الأفراح وأي شيء آخر تؤجره.":"A calendar in clear colours, ready receipts, income and expenses, and a team with roles. For chalets, farms, apartments, cars, wedding halls and anything else you rent.",
-    "فتح القائمة":"Open menu","إغلاق القائمة":"Close menu","التنقل في الموقع":"Site navigation","أقسام الموقع":"Site sections",
+    "فتح القائمة":"Open menu","إغلاق القائمة":"Close menu","التنقل في الموقع":"Site navigation","أقسام الموقع":"Site sections","صفحات حسب نوع النشاط":"Pages by business type","الفيديو الإعلاني":"Promo video",
     "شاشة تقويم شاليه أبو سلطان":"Calendar screen of Abu Sultan Chalet","أنواع الوحدات":"Unit types",
     "شاشة حجوزات وإيرادات شاليه أبو سلطان":"Bookings and income screen of Abu Sultan Chalet","إيصال حجز باسم نور علي":"Booking receipt for Noor Ali","تقويم شاليه أبو سلطان":"Calendar of Abu Sultan Chalet",
     "روابط قانونية":"Legal links","احصل عليه من Google Play":"Get it on Google Play","العربية":"العربية",
