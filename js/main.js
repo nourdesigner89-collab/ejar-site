@@ -104,10 +104,20 @@
     var pl = document.createElement('span'); pl.className = 'play';
     pl.appendChild(document.querySelector('#cinema .play svg').cloneNode(true));
     yb.appendChild(pic); yb.appendChild(pl);
+    pic.addEventListener('error', function () { pic.remove(); });
     var setLbl = function () { yb.setAttribute('aria-label', t('تشغيل الفيديو الإعلاني')); };
     setLbl(); document.addEventListener('ejar-lang', setLbl);
     if (C.videoWide) box.classList.add('wide');
     box.classList.add('has-yt'); box.appendChild(yb);
+    var head = document.querySelector('#video .sec-head');
+    if (head) {
+      var yl = document.createElement('a');
+      yl.className = 'yt-link'; yl.target = '_blank'; yl.rel = 'noopener';
+      yl.href = (C.videoWide ? 'https://www.youtube.com/watch?v=' : 'https://www.youtube.com/shorts/') + vid;
+      yl.textContent = t('شاهده على يوتيوب');
+      document.addEventListener('ejar-lang', function () { yl.textContent = t('شاهده على يوتيوب'); });
+      head.appendChild(yl);
+    }
     yb.addEventListener('click', function () {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1';
