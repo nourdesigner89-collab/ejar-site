@@ -66,7 +66,7 @@ window.EJAR_I18N = {
     "البحث":"Search","الإعدادات":"Settings","الإيرادات":"Income",
     "شاهد التطبيق في دقيقة":"See the app in a minute",
     "جولة سريعة تُريك كيف تُسجَّل الحجوزات وتُصدر الإيصالات.":"A quick tour of how bookings are recorded and receipts are issued.",
-    "الفيديو الإعلاني":"Promo video","يُضاف هنا":"Added here",
+    "الفيديو الإعلاني":"Promo video","تشغيل الفيديو الإعلاني":"Play the promo video","يُضاف هنا":"Added here",
     "ما هو EjarRent؟":"What is EjarRent?",
     "دفتر حجوزات ذكي في جيبك. تضيف وحداتك مرة واحدة، ثم يتولى التطبيق التقويم والحساب والتذكير.":"A smart booking book in your pocket. Add your units once, and the app handles the calendar, the accounts and the reminders.",
     "أضف وحداتك":"Add your units","شاليه، مزرعة، شقة، سيارة، قاعة أفراح أو أي شيء آخر تؤجره. لكل وحدة اسمها وتقويمها الخاص.":"A chalet, farm, apartment, car, wedding hall or anything else you rent. Every unit gets its own name and calendar.",

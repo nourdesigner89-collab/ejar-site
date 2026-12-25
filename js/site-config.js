@@ -8,6 +8,8 @@ window.EJAR_SITE = {
   playUrl:    '',   // Google Play page (add when published)
   videoSrc:   '',   // promo video on your own domain, e.g. '/assets/promo.mp4'
   videoPoster:'',   // optional poster image, e.g. '/assets/promo-poster.jpg'
+  videoId:    'IES5aoKdgfs',   // YouTube video ID (the 11 characters after v= or after youtu.be/), e.g. 'dQw4w9WgXcQ'
+  videoWide:  false,   // true if the video is horizontal (16:9); false for a vertical one (Shorts / 9:16)
   whatsapp:   '963942010040',   // digits only, country code first, no + and no leading 0
   email:      'support@ejarrent.app'
 };

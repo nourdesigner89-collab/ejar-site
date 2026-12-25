@@ -94,6 +94,29 @@
     v.setAttribute('src', vsrc); box.classList.add('has-video');
   }
 
+  // ----- promo video: YouTube click-to-load (nothing is requested from YouTube until the visitor presses play) -----
+  var vid = String(C.videoId || '').trim();
+  if (box && !box.classList.contains('has-video') && /^[A-Za-z0-9_-]{11}$/.test(vid)) {
+    var yb = document.createElement('button');
+    yb.type = 'button'; yb.className = 'yt';
+    var pic = document.createElement('img');
+    pic.src = 'https://i.ytimg.com/vi/' + vid + '/hqdefault.jpg'; pic.alt = ''; pic.width = 480; pic.height = 360; pic.loading = 'lazy';
+    var pl = document.createElement('span'); pl.className = 'play';
+    pl.appendChild(document.querySelector('#cinema .play svg').cloneNode(true));
+    yb.appendChild(pic); yb.appendChild(pl);
+    var setLbl = function () { yb.setAttribute('aria-label', t('تشغيل الفيديو الإعلاني')); };
+    setLbl(); document.addEventListener('ejar-lang', setLbl);
+    if (C.videoWide) box.classList.add('wide');
+    box.classList.add('has-yt'); box.appendChild(yb);
+    yb.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0&playsinline=1';
+      f.title = t('الفيديو الإعلاني'); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      box.replaceChild(f, yb);
+    });
+  }
+
   // ----- year -----
   var y = $('#yr'); if (y) y.textContent = String(new Date().getFullYear());
 
