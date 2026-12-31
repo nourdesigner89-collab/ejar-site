@@ -14,11 +14,15 @@
   function paint(n) { for (var i = 0; i < stars.length; i++) stars[i].classList.toggle('on', i < n); }
   function text() {
     line.textContent = '';
-    if (mine) { var b = document.createElement('b'); b.textContent = String(mine) + ' / 5'; line.appendChild(b); line.appendChild(document.createTextNode(' ' + (en() ? 'your rating · tap another star to change it' : 'تقييمك · اضغط نجمة أخرى لتعديله'))); }
-    else if (!state.count) line.appendChild(document.createTextNode(en() ? 'No ratings yet. Be the first to rate us' : 'لا تقييمات بعد. كن أول من يقيّمنا'));
+    if (!state.count) line.appendChild(document.createTextNode(en() ? 'No ratings yet. Be the first to rate us' : 'لا تقييمات بعد. كن أول من يقيّمنا'));
     else {
       var b2 = document.createElement('b'); b2.textContent = (state.sum / state.count).toFixed(1); line.appendChild(b2);
       var d = document.createElement('span'); d.className = 'dim'; d.textContent = en() ? ' out of 5 · ' + state.count + (state.count === 1 ? ' rating' : ' ratings') : ' من 5 · ' + state.count + ' تقييمًا'; line.appendChild(d);
+    }
+    if (mine) {
+      var m2 = document.createElement('span'); m2.className = 'dim'; m2.style.display = 'block';
+      m2.textContent = (en() ? 'Your rating: ' : 'تقييمك: ') + mine + ' / 5 · ' + (en() ? 'tap another star to change it' : 'اضغط نجمة أخرى لتعديله');
+      line.appendChild(m2);
     }
   }
   function note(n) {
